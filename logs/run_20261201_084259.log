@@ -1,0 +1,77 @@
+2026-12-01 08:43:06,960 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-01 08:43:08,142 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-01 08:43:08,607 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-01 08:43:08,623 | INFO | hr_assistant.pipeline | Building a new Qdrant Cloud collection.
+2026-12-01 08:45:13,728 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-01 08:45:14,280 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-01 08:45:14,287 | INFO | hr_assistant.pipeline | Building a new Qdrant Cloud collection.
+2026-12-01 08:45:14,293 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-01 08:46:04,949 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-01 08:46:05,464 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-01 08:46:05,469 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-01 08:46:05,469 | INFO | hr_assistant.pipeline | Building a new Qdrant Cloud collection.
+2026-12-01 08:49:11,407 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-01 08:49:11,940 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-01 08:49:11,947 | INFO | hr_assistant.pipeline | Building a new Qdrant Cloud collection.
+2026-12-01 08:49:11,950 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-01 08:49:12,470 | INFO | hr_assistant.document_loader | Loaded 13 documents(s)
+2026-12-01 08:49:12,472 | INFO | hr_assistant.splitter | Split document(s) into 13 chunk(s)
+2026-12-01 08:49:12,481 | INFO | hr_assistant.vector_store | Embedding 81 chunks and uploading to Qdrant collection 'hrrag'...
+2026-12-01 08:49:12,485 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-01 08:49:12,999 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-01 08:49:13,000 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-01 08:49:14,094 | INFO | httpx | HTTP Request: PUT https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-01 08:49:17,429 | INFO | httpx | HTTP Request: PUT https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points?wait=true "HTTP/1.1 200 OK"
+2026-12-01 08:49:18,631 | INFO | httpx | HTTP Request: PUT https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points?wait=true "HTTP/1.1 200 OK"
+2026-12-01 08:49:18,635 | INFO | hr_assistant.vector_store | Successfully uploaded documents to Qdrant collection 'hrrag'
+2026-12-01 08:49:18,635 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-01 08:49:18,640 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-01 08:49:18,751 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-01 08:49:25,452 | INFO | hr_assistant.pipeline | User question: hey
+2026-12-01 08:49:26,287 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 08:49:26,948 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 08:49:26,967 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you today with HR-related information?
+2026-12-01 08:49:27,231 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 08:53:45,982 | INFO | hr_assistant.pipeline | User question: can you tell me leave policy
+2026-12-01 08:53:46,447 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 08:53:47,182 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 08:53:48,210 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-01 08:53:49,659 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-01 08:53:49,677 | INFO | hr_assistant.pipeline | Final answer: **Leave Policy Summary**
+
+**Purpose**  
+The policy outlines the paid leave entitlements for all full‑time employees and the procedures for requesting and approving leave.
+
+**Key Points**
+
+1. **Paid Leave Entitlement**  
+   - Full‑time employees are entitled to a set number of paid leave days each year (the exact number is defined in the detailed policy document).  
+
+2. **Leave Request Process**  
+   - Employees must submit a leave request to their direct manager.  
+   - The manager reviews and approves the request, after which HR records the leave.  
+
+3. **Unpaid Leave**  
+   - If an employee has exhausted their paid leave balance, they may request unpaid leave.  
+   - Unpaid leave requires approval from both the direct manager **and** HR.  
+   - A minimum of **5 working days’ notice** is required, except in emergencies.  
+
+4. **Public Holidays**  
+   - If a leave day coincides with a declared public holiday (as per the Public Holidays Policy), that day **is not deducted** from the employee’s annual leave balance.  
+
+5. **Leave During Notice Period**  
+   - Annual leave **cannot be taken** during the final **15 days** of an employee’s notice period unless written approval is obtained from both the manager and HR. This ensures sufficient time for handover.  
+
+**How to Apply for Leave**  
+1. Log the leave request in the company’s leave management system (or submit the appropriate form).  
+2. Provide the dates and reason (if required).  
+3. Await manager’s approval.  
+4. Once approved, HR will confirm and update your leave balance.  
+
+**Important Reminders**  
+- Ensure you have sufficient leave balance before requesting paid leave.  
+- For unpaid leave, remember the 5‑day notice requirement and obtain both manager and HR approvals.  
+- Do not schedule leave during the last 15 days of your notice period without written consent from manager and HR.  
+
+For any further clarification or to view the full policy text, please contact HR directly.
+2026-12-01 08:53:50,337 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
