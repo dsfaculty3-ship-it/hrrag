@@ -1,0 +1,38 @@
+2026-11-30 12:59:57,233 | INFO | hr_assistant.pipeline | Building HR assistant
+2026-11-30 12:59:57,233 | INFO | hr_assistant.pipeline | Vector store already exists, reusing it
+2026-11-30 12:59:57,234 | INFO | hr_assistant.vector_store | Loading faiss index from 'data\faiss.index'
+2026-11-30 12:59:57,234 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-11-30 12:59:57,258 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-11-30 12:59:57,258 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-11-30 12:59:57,258 | INFO | faiss.loader | Loading faiss.
+2026-11-30 12:59:57,289 | INFO | faiss.loader | Successfully loaded faiss.
+2026-11-30 12:59:57,297 | INFO | hr_assistant.vector_store | Creating retrievers with top_k=3
+2026-11-30 12:59:57,300 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-11-30 12:59:57,333 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-11-30 12:59:57,333 | INFO | hr_assistant.pipeline | User question: How many paid annual leave days do I get?
+2026-11-30 12:59:57,653 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 12:59:58,141 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 12:59:59,387 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 12:59:59,387 | INFO | hr_assistant.pipeline | Final answer: Full‑time employees are entitled to **20 paid annual leave days per calendar year**.
+2026-11-30 12:59:59,582 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 12:59:59,582 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-11-30 12:59:59,622 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 12:59:59,622 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 13:00:19,914 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:00:20,431 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:00:21,466 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:00:21,469 | INFO | hr_assistant.pipeline | Final answer: During the probation period, the notice period is **15 days**.
+2026-11-30 13:00:21,485 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 13:00:21,497 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 13:00:41,857 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:00:41,861 | INFO | hr_assistant.pipeline | User question: Can I work from home every day?
+2026-11-30 13:00:41,900 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 13:00:41,900 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 13:01:02,296 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:01:02,760 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:01:03,826 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:01:03,843 | INFO | hr_assistant.pipeline | Final answer: According to the Work‑From‑Home policy, employees may work from home **up to 2 days per week** with manager approval. A fully remote arrangement (working from home every day) requires written approval from the department head. So, without that special approval, you cannot work from home every day.
+2026-11-30 13:01:03,866 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 13:01:03,875 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 13:01:24,167 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

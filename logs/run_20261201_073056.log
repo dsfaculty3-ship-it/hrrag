@@ -1,0 +1,16 @@
+2026-12-01 07:31:03,831 | INFO | hr_assistant.pipeline | Building HR assistant
+2026-12-01 07:31:03,831 | INFO | hr_assistant.pipeline | Vector store already exists, reusing it
+2026-12-01 07:31:03,833 | INFO | hr_assistant.vector_store | Loading faiss index from 'data\faiss.index'
+2026-12-01 07:31:03,833 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-01 07:31:03,849 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-12-01 07:31:03,849 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-12-01 07:31:03,849 | INFO | faiss.loader | Loading faiss.
+2026-12-01 07:31:08,175 | INFO | faiss.loader | Successfully loaded faiss.
+2026-12-01 07:31:08,288 | INFO | hr_assistant.vector_store | Creating retrievers with top_k=3
+2026-12-01 07:31:08,294 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-01 07:31:08,833 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-12-01 07:31:34,318 | INFO | hr_assistant.pipeline | User question: hello
+2026-12-01 07:31:35,003 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-12-01 07:37:05,936 | INFO | hr_assistant.pipeline | User question: heyy
+2026-12-01 07:37:06,156 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"

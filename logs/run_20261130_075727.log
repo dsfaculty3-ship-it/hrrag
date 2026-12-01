@@ -1,0 +1,45 @@
+2026-11-30 07:57:31,212 | INFO | hr_assistant.pipeline | Building HR assistant
+2026-11-30 07:57:31,213 | INFO | hr_assistant.pipeline | Vector store already exists, reusing it
+2026-11-30 07:57:31,213 | INFO | hr_assistant.vector_store | Loading faiss index from 'data\faiss.index'
+2026-11-30 07:57:31,213 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-11-30 07:57:31,242 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-11-30 07:57:31,243 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-11-30 07:57:31,247 | INFO | faiss.loader | Loading faiss.
+2026-11-30 07:57:32,260 | INFO | faiss.loader | Successfully loaded faiss.
+2026-11-30 07:57:32,379 | INFO | hr_assistant.vector_store | Creating retrievers with top_k=3
+2026-11-30 07:57:32,383 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-11-30 07:57:32,555 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-11-30 07:57:58,112 | INFO | hr_assistant.pipeline | User question: helllo
+2026-11-30 07:57:58,928 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 07:57:59,689 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 07:57:59,699 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR-related information today?
+2026-11-30 07:57:59,788 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-11-30 07:58:20,875 | INFO | hr_assistant.pipeline | User question: Hello
+2026-11-30 07:58:21,248 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 07:58:21,851 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 07:58:21,856 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR policies today?
+2026-11-30 07:58:22,090 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:00:18,905 | INFO | hr_assistant.pipeline | User question: can you tell me leave policies
+2026-11-30 08:00:19,276 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:00:19,983 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:00:22,386 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:00:22,392 | INFO | hr_assistant.pipeline | Final answer: **Leave Policies**
+
+- **Annual Leave**
+  - Full‑time employees receive **20 days of paid annual leave** each calendar year.
+  - Leave requests must be submitted through the HR portal **at least 5 working days in advance**.
+  - Unused annual leave can be carried forward to the next year, **up to a maximum of 5 days**.
+
+- **Sick Leave**
+  - Employees are entitled to **10 paid sick days** per year, separate from annual leave.
+  - A **medical certificate** is required for sick leave that exceeds **2 consecutive days**.
+2026-11-30 08:00:23,074 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:00:27,518 | ERROR | asyncio | Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python310\lib\asyncio\events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

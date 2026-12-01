@@ -1,0 +1,26 @@
+2026-11-30 12:55:23,755 | INFO | hr_assistant.pipeline | Building HR assistant
+2026-11-30 12:55:23,755 | INFO | hr_assistant.pipeline | Vector store already exists, reusing it
+2026-11-30 12:55:23,755 | INFO | hr_assistant.vector_store | Loading faiss index from 'data\faiss.index'
+2026-11-30 12:55:23,755 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-11-30 12:55:23,755 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-11-30 12:55:23,755 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-11-30 12:55:23,771 | INFO | faiss.loader | Loading faiss.
+2026-11-30 12:55:23,810 | INFO | faiss.loader | Successfully loaded faiss.
+2026-11-30 12:55:23,829 | INFO | hr_assistant.vector_store | Creating retrievers with top_k=3
+2026-11-30 12:55:23,831 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-11-30 12:55:23,861 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-11-30 12:59:34,901 | INFO | hr_assistant.pipeline | User question: Hello
+2026-11-30 12:59:35,302 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 12:59:36,002 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 12:59:36,012 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR policies today?
+2026-11-30 12:59:36,207 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:02:42,205 | INFO | hr_assistant.pipeline | User question: hello
+2026-11-30 13:02:42,337 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-11-30 13:05:49,001 | INFO | hr_assistant.pipeline | User question: hey
+2026-11-30 13:05:49,105 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 13:06:46,588 | INFO | hr_assistant.pipeline | User question: hey
+2026-11-30 13:06:47,145 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:06:47,703 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 13:06:47,715 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you today with HR-related information?
+2026-11-30 13:06:48,261 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

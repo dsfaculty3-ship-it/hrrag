@@ -8,6 +8,7 @@ JINA_API_KEY = os.getenv("JINA_API_KEY")
 
 # guard model name
 GUARD_MODEL_NAME = "openai/gpt-oss-safeguard-20b"
+# GUARD_MODEL_NAME = "meta-llama/llama-prompt-guard-2-22m"
 
 # tracing
 
@@ -17,10 +18,14 @@ LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
 LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT")
 
 # load data
-DATA_DIR  = os.path.join("data", "data")
+DATA_DIR = "data"
+file_path = os.path.join(DATA_DIR, "data")   # wrong: gives data\data
 
 # vector store
-VECTOR_STORE_PATH = os.path.join("data","faiss.index")
+# VECTOR_STORE_PATH = os.path.join("data","faiss.index")
+QDRANT_URL = os.getenv("QDRANT_URL")
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY")
+QDRANT_COLLECTION_NAME = os.getenv("QDRANT_COLLECTION_NAME","hrrag")
 
 # models
 LLM_MODEL_NAME = "openai/gpt-oss-120b"

@@ -1,44 +1,87 @@
-import os
-from langchain_community.vectorstores import FAISS
+
+"""Step 4: Store chunk embeddings in Qdrant Cloud."""
+
+from langchain_qdrant import QdrantVectorStore
+from qdrant_client import QdrantClient
 
 from hr_assistant import config
 from hr_assistant.embeddings import get_embeddings_model
-
 from hr_assistant.logger import get_logger
 
 logger = get_logger(__name__)
 
-# build a vector store
 
 def build_vector_store(chunks):
-    logger.info("Embedding %d chunk(s) and building faiss index")
+    """Embed documents and upload them to Qdrant Cloud."""
+
+    if not chunks:
+        raise ValueError("No document chunks available to store.")
+
+    logger.info(
+        "Embedding %d chunks and uploading to Qdrant collection '%s'...",
+        len(chunks),
+        config.QDRANT_COLLECTION_NAME,
+    )
+
     embeddings_model = get_embeddings_model()
-    logger.info("Faiss build in memory")
-    return FAISS.from_documents(chunks,embeddings_model)
+
+    vector_store = QdrantVectorStore.from_documents(
+        documents=chunks,
+        embedding=embeddings_model,
+        url=config.QDRANT_URL,
+        api_key=config.QDRANT_API_KEY,
+        collection_name=config.QDRANT_COLLECTION_NAME,
+    )
+
+    logger.info(
+        "Successfully uploaded documents to Qdrant collection '%s'",
+        config.QDRANT_COLLECTION_NAME,
+    )
+
+    return vector_store
 
 
-# save vector store
-def save_vector_store(vector_store, path: str = config.VECTOR_STORE_PATH) -> None:
-    vector_store.save_local(path)
-    logger.info("SAVED faiss index to '%s'",path)
+def load_vector_store():
+    """Connect to an existing Qdrant Cloud collection."""
 
+    logger.info(
+        "Connecting to Qdrant collection '%s'",
+        config.QDRANT_COLLECTION_NAME,
+    )
 
-# load vectore store
-
-def load_vector_store(path: str = config.VECTOR_STORE_PATH):
-    logger.info("Loading faiss index from '%s'",path)
     embeddings_model = get_embeddings_model()
-    return FAISS.load_local(path, embeddings_model,allow_dangerous_deserialization=True)
+
+    vector_store = QdrantVectorStore.from_existing_collection(
+        embedding=embeddings_model,
+        url=config.QDRANT_URL,
+        api_key=config.QDRANT_API_KEY,
+        collection_name=config.QDRANT_COLLECTION_NAME,
+    )
+
+    return vector_store
 
 
-# 
+def vector_store_exists() -> bool:
+    """Check whether the Qdrant collection exists."""
 
-def vector_store_exists(path:str = config.VECTOR_STORE_PATH)-> bool:
-    return os.path.exists(os.path.join(path,"index.faiss"))
+    client = QdrantClient(
+        url=config.QDRANT_URL,
+        api_key=config.QDRANT_API_KEY,
+    )
 
-# retriever
+    try:
+        return client.collection_exists(
+            config.QDRANT_COLLECTION_NAME
+        )
+    finally:
+        client.close()
+
+
 def get_retriever(vector_store, k: int = config.TOP_K_RESULTS):
-    """Turn a vector store into a retriever
-    that returns the top-k matching chunks."""
-    logger.info("Creating retrievers with top_k=%d",k)
-    return vector_store.as_retriever(search_kwargs={"k": k})
+    """Create a retriever for similarity search."""
+
+    logger.info("Creating retriever with top_k=%d", k)
+
+    return vector_store.as_retriever(
+        search_kwargs={"k": k}
+    )

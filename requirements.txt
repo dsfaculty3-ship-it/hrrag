@@ -5,7 +5,8 @@ langchain-core
 langchain-community
 
 # vectordb
-faiss-cpu
+langchain-qdrant
+qdrant-client
 
 # llm provider
 langchain-groq

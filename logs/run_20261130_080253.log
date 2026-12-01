@@ -1,0 +1,23 @@
+2026-11-30 08:02:54,915 | INFO | hr_assistant.pipeline | Building HR assistant
+2026-11-30 08:02:54,915 | INFO | hr_assistant.pipeline | Vector store already exists, reusing it
+2026-11-30 08:02:54,916 | INFO | hr_assistant.vector_store | Loading faiss index from 'data\faiss.index'
+2026-11-30 08:02:54,916 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-11-30 08:02:54,927 | INFO | faiss.loader | Loading faiss with AVX2 support.
+2026-11-30 08:02:54,928 | INFO | faiss.loader | Could not load library with AVX2 support due to:
+ModuleNotFoundError("No module named 'faiss.swigfaiss_avx2'")
+2026-11-30 08:02:54,928 | INFO | faiss.loader | Loading faiss.
+2026-11-30 08:02:54,968 | INFO | faiss.loader | Successfully loaded faiss.
+2026-11-30 08:02:55,010 | INFO | hr_assistant.vector_store | Creating retrievers with top_k=3
+2026-11-30 08:02:55,013 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-11-30 08:02:55,067 | INFO | hr_assistant.pipeline | HR assistant is ready to take questions
+2026-11-30 08:02:59,962 | INFO | hr_assistant.pipeline | User question: Hello
+2026-11-30 08:03:00,466 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 08:03:00,467 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 08:03:20,717 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 08:03:20,718 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 08:03:41,239 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:03:42,093 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 08:03:42,099 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR policies today?
+2026-11-30 08:03:42,179 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-11-30 08:03:42,180 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-11-30 08:04:03,012 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
