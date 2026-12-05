@@ -1,0 +1,177 @@
+2026-12-04 15:40:52,742 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-04 15:40:53,841 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-04 15:40:53,841 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-04 15:40:53,841 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-04 15:40:53,841 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-04 15:40:53,867 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-04 15:40:54,573 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-04 15:40:54,641 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-04 15:40:55,559 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-04 15:40:55,575 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-04 15:40:55,699 | INFO | hr_assistant.agent | Creating HR agent with 1 tools
+2026-12-04 15:40:55,725 | INFO | hr_assistant.agent | HR agent is ready
+2026-12-04 15:40:55,725 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-04 15:40:59,811 | INFO | hr_assistant.pipeline | User question: Hello
+2026-12-04 15:41:00,462 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:41:01,521 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:41:01,577 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR policies today?
+2026-12-04 15:41:02,026 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:41:30,196 | INFO | hr_assistant.pipeline | User question: Give  me criteria for sick leave
+2026-12-04 15:41:30,657 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:41:31,184 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:41:32,074 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:41:33,235 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:41:33,255 | INFO | hr_assistant.pipeline | Final answer: **Sick‑Leave Criteria (as per the HR policy)**  
+
+1. **Entitlement**  
+   * 10 paid sick‑leave days per calendar year.  
+   * Unused sick‑leave does **not** carry forward to the next year.
+
+2. **Reporting the Absence**  
+   * Sick leave can be reported on the day of absence.  
+   * The absence must be entered in the HR portal (or the designated system) as soon as possible.
+
+3. **Medical Certificate Requirement**  
+   * If the sick leave is **3 consecutive days or more** (i.e., longer than 2 consecutive days), a medical certificate must be provided.  
+   * The certificate must be submitted to HR **within 5 working days** of the employee’s return to work.
+
+4. **Approval Process**  
+   * The employee’s direct manager reviews the sick‑leave entry, but the primary requirement is the timely submission of the medical certificate for longer absences.  
+
+5. **Other Conditions**  
+   * Sick leave is separate from annual/annualised leave and is not subject to the advance‑notice requirement that applies to planned leave.  
+
+These points constitute the complete set of criteria for taking sick leave under the current HR policy.
+2026-12-04 15:41:33,765 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:21,607 | INFO | hr_assistant.pipeline | User question: Causual leave policy explain
+2026-12-04 15:42:22,010 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:22,487 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:23,541 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:42:24,307 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:24,328 | INFO | hr_assistant.pipeline | Final answer: **Casual Leave Policy**
+
+- **Entitlement:** Up to **6 days** of casual leave per calendar year.  
+- **Purpose:** For personal matters that do not qualify as sick leave (e.g., family emergencies, personal errands).  
+- **Request Timing:**  
+  - Ideally submitted **at least 1 working day in advance**.  
+  - Same‑day requests are accepted for genuine emergencies.  
+
+These provisions are part of the overall **Leave Policy** for full‑time employees.
+2026-12-04 15:42:24,886 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:55,122 | INFO | hr_assistant.pipeline | User question: wHAT ARE THE RIGHTS OF EMPLOYEE
+2026-12-04 15:42:55,459 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:56,161 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:57,130 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:42:58,276 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:42:58,291 | INFO | hr_assistant.pipeline | Final answer: **Employee Rights (as defined in the HR policy handbook)**  
+
+1. **Right to a Respectful, Non‑Discriminatory Workplace**  
+   - The company does **not tolerate discrimination or harassment** based on race, gender, age, religion, disability, sexual orientation, or any other protected characteristic.  
+   - Every employee is entitled to work in an environment free from such bias and mistreatment.
+
+2. **Right to Report Concerns Confidentially**  
+   - If you experience or witness discrimination, harassment, or any other inappropriate behavior, you have the right to **report it immediately to HR**.  
+   - The handbook provides a **confidential reporting channel** (see Section 7) to ensure your report is handled discreetly and without retaliation.
+
+These are the employee rights explicitly outlined in the current HR policy document.
+2026-12-04 15:42:58,367 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-04 15:42:58,371 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-04 15:43:19,093 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:44:17,631 | INFO | hr_assistant.pipeline | User question: Expaine me laws that will help me  as a employer
+2026-12-04 15:44:18,346 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:44:18,914 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:44:19,997 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:44:20,747 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:44:21,338 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:44:23,563 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:44:23,570 | INFO | hr_assistant.pipeline | Final answer: Below are the sections from the company HR policy handbook that outline the legal‑framework and procedures that protect the employer’s interests. All of the points are taken directly from the policy documents; no additional information has been added.
+
+---
+
+### 1. Notice‑Period Policy  
+**Purpose:** Defines the notice period required when an employee resigns or when the company initiates termination (outside of probation).  
+
+**Key provisions that help the employer**
+
+| Provision | How it supports the employer |
+|-----------|------------------------------|
+| **Notice‑period length** – The policy specifies the minimum notice period the employee must give (or the company must give) before termination. This gives the employer predictable time to arrange a replacement or re‑allocate work. |
+| **Payment in lieu of notice** – Either party may shorten the notice period by paying in lieu of notice. <br>• If the company initiates this, the employee receives full salary and benefits for the unserved portion, allowing the employer to end the employment relationship immediately while remaining compliant with the policy. <br>• If the employee requests early release, the company may require the employee to forfeit salary for the unserved period, at the company’s discretion. |
+| **Leave during notice period** – Employees may not take annual leave during the last 15 days of their notice period without explicit written approval from the manager and HR. This prevents staffing gaps at the end of an employee’s tenure. |
+
+---
+
+### 2. Maternity & Paternity Leave Policy  
+**Purpose:** Outlines paid leave entitlements for employees becoming parents through childbirth, surrogacy, or adoption.  
+
+**Employer‑relevant provisions**
+
+| Provision | Employer benefit |
+|-----------|------------------|
+| **Job protection** – Employees returning from maternity, paternity, or adoption leave are guaranteed reinstatement to the same role or an equivalent role with the same pay and seniority, **in line with applicable local labor law**. This clarifies the employer’s obligation and prevents disputes over the terms of reinstatement. |
+| **Phased return to work** – Employees may request a phased return (reduced hours for up to 4 weeks at full pay) subject to manager and HR approval. This gives the employer flexibility to manage staffing while accommodating the employee’s transition back to work. |
+| **Paid leave entitlement** – The policy defines the amount of paid leave the employer must provide, ensuring compliance with statutory requirements and avoiding inadvertent over‑ or under‑payment. |
+
+---
+
+### 3. General Compliance Guidance (Embedded in All Policies)  
+- **Reference to local labor law** – Each policy states that its provisions are “in line with applicable local labor law.” This ensures that the employer’s actions are legally defensible and that any deviation from the policy would need a documented legal justification.  
+- **Manager and HR approval requirement** – For any exceptions (e.g., leave during notice, phased return), written approval from both the employee’s manager and HR is required. This creates an audit trail that protects the employer in case of future disputes.  
+
+---
+
+#### How to Use These Policies
+1. **When an employee resigns** – Follow the Notice‑Period Policy to determine the required notice length, obtain any necessary approvals for early release, and decide whether to use payment in lieu of notice.  
+2. **When managing parental leave** – Apply the Maternity & Paternity Leave Policy to calculate the entitlement, plan for the employee’s absence, and arrange for a phased return or reinstatement as stipulated.  
+3. **Document approvals** – Always capture written approvals from the manager and HR for any deviations (e.g., leave during the final 15 days of notice, phased return). This documentation is essential for compliance audits.  
+
+These policy‑based rules provide the legal structure that safeguards the employer while ensuring the company remains compliant with statutory obligations.
+2026-12-04 15:44:24,430 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:46:35,159 | INFO | hr_assistant.pipeline | User question: Tell me about my company hr data
+2026-12-04 15:46:35,888 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:46:36,714 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:46:37,961 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:46:38,618 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:46:39,331 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:46:40,643 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:46:40,649 | INFO | hr_assistant.pipeline | Final answer: **Company HR Policy Overview (based on the current HR handbook)**  
+
+---
+
+### 1. Leave Policy  
+- **Paid Leave** – All full‑time employees are entitled to a set number of paid leave days each year (the exact number is defined in the detailed leave schedule).  
+- **Unpaid Leave** – If paid leave is exhausted, employees may request unpaid leave.  
+  - Must be approved by both the direct manager **and** HR.  
+  - Requires at least **5 working days’ notice**, except in emergencies.  
+- **Leave During Notice Period** – Annual leave **cannot be taken** during the final **15 days** of an employee’s notice period unless written approval is obtained from both the manager and HR.  
+- **Public Holidays** – If a leave day falls on a declared public holiday (see the Public Holidays Policy), it is **not deducted** from the employee’s annual leave balance.  
+
+---
+
+### 2. Public Holidays Policy  
+- The company observes **12 public holidays** each calendar year.  
+- The list of holidays is published on the HR portal **by December 1st** of the preceding year.  
+- Holidays are based on the national and regional calendars for the employee’s registered work location.  
+
+---
+
+### 3. Exit Process Policy  
+- **Purpose** – Defines the steps from resignation (or termination) to the employee’s last working day.  
+- **Resignation Submission** –  
+  - Employees must submit a written resignation through the HR portal.  
+  - This triggers the notice‑period requirements outlined in the Notice Period Policy.  
+  - The manager and HR must acknowledge the resignation **within 3 working days**.  
+
+---
+
+These sections capture the core HR data currently documented in the company handbook. If you need details on other areas (e.g., work‑from‑home, probation, notice period, reimbursement, code of conduct), please let me know and I can retrieve the specific policy text.
+2026-12-04 15:46:41,299 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:47:26,162 | INFO | hr_assistant.pipeline | User question: hr contact details
+2026-12-04 15:47:26,749 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:47:27,192 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:47:28,149 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:47:28,822 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:47:29,907 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:47:30,629 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:47:30,647 | INFO | hr_assistant.pipeline | Final answer: I’m sorry, but the HR policy document does not include specific HR contact details. Please refer to your internal HR portal or company directory for that information.
+2026-12-04 15:47:30,911 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

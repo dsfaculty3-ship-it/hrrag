@@ -1,0 +1,247 @@
+2026-12-02 08:54:03,003 | INFO | hr_assistant.evaluation | Dataset 'hr-policy-qna' already exists, reusing it
+2026-12-02 08:54:03,340 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-02 08:54:03,853 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 08:54:03,865 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-02 08:54:03,869 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-02 08:54:03,870 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-02 08:54:03,870 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-02 08:54:04,341 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-02 08:54:04,376 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 08:54:05,051 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-02 08:54:05,056 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-02 08:54:05,121 | INFO | hr_assistant.agent | Creating HR agent with 1 tools
+2026-12-02 08:54:05,136 | INFO | hr_assistant.agent | HR agent is ready
+2026-12-02 08:54:05,136 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-02 08:54:05,137 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-02 08:54:05,139 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-02 08:54:05,620 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-02 08:54:05,652 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 08:54:06,323 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-02 08:54:06,454 | INFO | hr_assistant.evaluation | Running evaluation against dataset 'hr-policy-qna'
+2026-12-02 08:54:08,970 | INFO | hr_assistant.pipeline | User question: How many public holidays does the company observe each year?
+2026-12-02 08:54:09,395 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:10,150 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:11,085 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:54:11,624 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:11,632 | INFO | hr_assistant.pipeline | Final answer: The company observes **12 public holidays** each calendar year.
+2026-12-02 08:54:11,704 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-12-02 08:54:11,716 | ERROR | langsmith.evaluation._runner | Error running target function: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m3dx4ysaekr914d2f7x4dddk` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2015, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\_runner.py", line 1949, in _forward
+    fn(*args, langsmith_extra=langsmith_extra)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\run_helpers.py", line 798, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\evaluation.py", line 90, in target
+    answer = ask(agent, inputs["question"])
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\pipeline.py", line 128, in ask
+    output_is_safe, _ = check_output(answer)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\guardrails.py", line 126, in check_output
+    is_safe, reason = _check_safety(answer, OUTPUT_POLICY)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\guardrails.py", line 100, in _check_safety
+    response = _guard_llm.invoke(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_groq\chat_models.py", line 498, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m3dx4ysaekr914d2f7x4dddk` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2015, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-12-02 08:54:12,330 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:12,346 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a234c7-f367-7867-9a4a-d33a675354ad: KeyError('answer')
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\_runner.py", line 1629, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\run_helpers.py", line 798, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\evaluation.py", line 109, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+KeyError: 'answer'
+2026-12-02 08:54:12,352 | INFO | hr_assistant.pipeline | User question: How long is the probation period?
+2026-12-02 08:54:12,637 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:12,986 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:13,658 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:54:14,297 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:14,305 | INFO | hr_assistant.pipeline | Final answer: The probation period for all new full‑time employees is **3 months (90 calendar days)** from the date of joining, unless a different duration is specified in the offer letter.
+2026-12-02 08:54:14,395 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-12-02 08:54:14,407 | ERROR | langsmith.evaluation._runner | Error running target function: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m3dx4ysaekr914d2f7x4dddk` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2040, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\_runner.py", line 1949, in _forward
+    fn(*args, langsmith_extra=langsmith_extra)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\run_helpers.py", line 798, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\evaluation.py", line 90, in target
+    answer = ask(agent, inputs["question"])
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\pipeline.py", line 128, in ask
+    output_is_safe, _ = check_output(answer)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\guardrails.py", line 126, in check_output
+    is_safe, reason = _check_safety(answer, OUTPUT_POLICY)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\guardrails.py", line 100, in _check_safety
+    response = _guard_llm.invoke(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 529, in invoke
+    self.generate_prompt(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 1920, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 1727, in generate
+    self._generate_with_cache(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_core\language_models\chat_models.py", line 2065, in _generate_with_cache
+    result = self._generate(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langchain_groq\chat_models.py", line 498, in _generate
+    response = self.client.create(messages=message_dicts, **params)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\groq\resources\chat\completions.py", line 461, in create
+    return self._post(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\groq\_base_client.py", line 1242, in post
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\groq\_base_client.py", line 1044, in request
+    raise self._make_status_error_from_response(err.response) from None
+groq.APIStatusError: Error code: 413 - {'error': {'message': 'Request too large for model `openai/gpt-oss-safeguard-20b` in organization `org_01m3dx4ysaekr914d2f7x4dddk` service tier `on_demand` on tokens per minute (TPM): Limit 2000, Requested 2040, please reduce your message size and try again. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-12-02 08:54:16,109 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:16,135 | ERROR | langsmith.evaluation._runner | Error running evaluator <DynamicRunEvaluator groundedness_evaluator> on run 01a234c8-00bf-7d8c-9805-3840292ebf04: KeyError('answer')
+Traceback (most recent call last):
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\_runner.py", line 1629, in _run_evaluators
+    evaluator_response = evaluator.evaluate_run(  # type: ignore[call-arg]
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\evaluator.py", line 353, in evaluate_run
+    result = self.func(
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\run_helpers.py", line 798, in wrapper
+    function_result = run_container["context"].run(func, *args, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hrragenv\lib\site-packages\langsmith\evaluation\evaluator.py", line 735, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\Admin\Desktop\GEN_AI AGENTIC_AI FULL COURSE\End to End HR RAG Policy Assistant\hr_assistant\evaluation.py", line 109, in groundedness_evaluator
+    return groundedness_judge(outputs={"answer": outputs["answer"]}, context=outputs["context"])
+KeyError: 'answer'
+2026-12-02 08:54:16,149 | INFO | hr_assistant.pipeline | User question: What is the standard notice period for resignation?
+2026-12-02 08:54:16,446 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:17,024 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:17,611 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:54:18,308 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:18,311 | INFO | hr_assistant.pipeline | Final answer: According to the HR policy:
+
+- **After completing probation:** the standard notice period is **60 days (2 calendar months)** for both employee‑initiated resignations and company‑initiated terminations (except for termination for cause).  
+- **During the probation period:** the required notice period is **15 days**.  
+
+The company may, at its discretion, waive the notice period, with the full and final settlement processed within 45 days of the employee’s last working day.
+2026-12-02 08:54:18,390 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:54:18,392 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:54:38,954 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:39,839 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:54:40,673 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:42,094 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:54:42,100 | INFO | hr_assistant.pipeline | User question: What is the notice period during probation?
+2026-12-02 08:54:42,192 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:54:42,194 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:55:02,576 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:03,150 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:04,295 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:55:04,822 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:04,826 | INFO | hr_assistant.pipeline | Final answer: During the probation period, either the employee or the company may terminate the employment relationship with **15 days' written notice** (or payment in lieu of notice), whichever the terminating party elects.
+2026-12-02 08:55:04,919 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:55:04,920 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:55:25,309 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:26,207 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:55:26,955 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:28,062 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:28,091 | INFO | hr_assistant.pipeline | User question: How many paid sick days do I get per year?
+2026-12-02 08:55:28,168 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:55:28,171 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:55:48,546 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:49,198 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:50,195 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:55:50,820 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:55:50,823 | INFO | hr_assistant.pipeline | Final answer: Employees receive **10 paid sick days per calendar year**.
+2026-12-02 08:55:50,900 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:55:50,900 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:56:11,207 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:12,120 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:56:12,922 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:14,187 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:14,192 | INFO | hr_assistant.pipeline | User question: How many days per week can I work from home?
+2026-12-02 08:56:14,267 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:56:14,268 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:56:34,645 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:35,344 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:36,367 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:56:37,023 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:37,029 | INFO | hr_assistant.pipeline | Final answer: According to the Work‑From‑Home policy, you may work from home **up to 2 days per week** as a standing arrangement, provided you have your manager’s approval. Teams are expected to be in the office at least 3 days each week unless your role is designated as fully remote in your employment contract.  
+
+If you need an additional occasional work‑from‑home day (e.g., for a home‑repair appointment or a focus‑intensive task), you can request it by informing your manager at least one day in advance. These occasional requests are not formally tracked but should be reasonable in frequency.
+2026-12-02 08:56:37,105 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:56:37,106 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:56:57,576 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:56:58,407 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:56:59,314 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:00,588 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:00,597 | INFO | hr_assistant.pipeline | User question: Within how many days is full and final settlement processed after the last working day?
+2026-12-02 08:57:00,672 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:57:00,673 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:57:21,087 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:21,603 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:22,623 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:57:23,053 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:23,057 | INFO | hr_assistant.pipeline | Final answer: The full and final settlement is processed within **45 days** of the employee’s last working day.
+2026-12-02 08:57:23,132 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:57:23,133 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:57:43,640 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:44,523 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:57:45,427 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:46,968 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:57:46,983 | INFO | hr_assistant.pipeline | User question: How many days of unused annual leave can be carried forward?
+2026-12-02 08:57:47,052 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:57:47,052 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:58:07,405 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:07,833 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:08,779 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:58:11,078 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:12,170 | INFO | hr_assistant.pipeline | Final answer: According to the HR policy, unused annual leave may be carried forward to the next calendar year **up to a maximum of 10 days**. Any balance beyond this limit is forfeited on 31 December (unless local law requires otherwise).
+2026-12-02 08:58:12,244 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:58:12,246 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:58:32,604 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:33,488 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:58:34,351 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:35,742 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:35,757 | INFO | hr_assistant.pipeline | User question: Within how many days must reimbursement claims be submitted?
+2026-12-02 08:58:35,855 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:58:35,856 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:58:56,199 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:56,629 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:57,654 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:58:58,972 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:58:58,979 | INFO | hr_assistant.pipeline | Final answer: Reimbursement claims must be submitted within **30 days** of the expense being incurred. (Trip‑related expenses have a shorter deadline of 15 days, but the standard submission window is 30 days.)
+2026-12-02 08:58:59,055 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:58:59,056 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:59:19,427 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:59:20,387 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:59:21,089 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:59:21,988 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:59:21,997 | INFO | hr_assistant.pipeline | User question: How many days of paid annual leave do I get per year?
+2026-12-02 08:59:22,087 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:59:22,087 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 08:59:42,436 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:59:43,144 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:59:44,069 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 08:59:45,066 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 08:59:45,070 | INFO | hr_assistant.pipeline | Final answer: According to the current HR policy:
+
+- **Paid annual leave entitlement:** All full‑time employees receive **20 days of paid annual leave per calendar year**.  
+- **Accrual:** Leave is accrued throughout the year (the policy does not specify a monthly rate, but the total entitlement is 20 days).  
+- **Carry‑forward:** Unused leave may be carried forward to the next year, but only up to **5 days**. Any balance beyond that is forfeited at the end of the calendar year (unless local law requires otherwise).  
+
+So you are entitled to 20 paid annual leave days each year.
+2026-12-02 08:59:45,150 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-02 08:59:45,153 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-02 09:00:05,885 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 09:00:06,808 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-02 09:00:07,698 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 09:00:09,297 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

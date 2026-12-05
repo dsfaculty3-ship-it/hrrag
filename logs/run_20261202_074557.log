@@ -1,0 +1,16 @@
+2026-12-02 07:46:05,976 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-02 07:46:07,472 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-02 07:46:07,475 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-02 07:46:07,475 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-02 07:46:07,478 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-02 07:46:07,480 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 07:46:08,171 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 07:46:08,210 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-02 07:46:09,319 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-02 07:46:09,326 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-02 07:46:09,671 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-02 07:46:13,927 | INFO | hr_assistant.pipeline | User question: hey
+2026-12-02 07:46:15,563 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 07:46:16,476 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 07:46:16,486 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR-related information today?
+2026-12-02 07:46:16,562 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"

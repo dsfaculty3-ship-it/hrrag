@@ -1,0 +1,78 @@
+2026-12-04 15:16:11,669 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-04 15:16:12,172 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-04 15:16:13,157 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-04 15:16:13,173 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-04 15:16:13,176 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-04 15:16:13,176 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-04 15:16:13,622 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-04 15:16:13,645 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-04 15:16:14,289 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-04 15:16:14,289 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-04 15:16:14,317 | INFO | hr_assistant.agent | Creating HR agent with 1 tools
+2026-12-04 15:16:14,333 | INFO | hr_assistant.agent | HR agent is ready
+2026-12-04 15:16:14,335 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-04 15:16:19,523 | INFO | hr_assistant.pipeline | User question: hello
+2026-12-04 15:16:19,998 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:16:20,875 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:16:20,879 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR policies today?
+2026-12-04 15:16:22,548 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:16:36,406 | INFO | hr_assistant.pipeline | User question: can you tell me leave policies
+2026-12-04 15:16:36,702 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:16:37,262 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:16:38,645 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:16:39,631 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:16:39,637 | INFO | hr_assistant.pipeline | Final answer: **Leave Policies (as per the HR policy)**  
+
+- **Annual Paid Leave**  
+  - Entitlement: **20 days per calendar year** for all full‑time employees.  
+  - Request: Submit through the HR portal **at least 5 working days** before the intended start date.  
+  - Carry‑forward: Up to **5 unused days** may be transferred to the next year.
+
+- **Sick Leave**  
+  - Entitlement: **10 paid sick days per year**.  
+  - Documentation: A medical certificate is required for any sick leave **longer than 2 consecutive days**.
+
+- **Unpaid Leave**  
+  - Available only after paid leave balances are exhausted.  
+  - Requires approval from both the **direct manager and HR**.  
+  - Notice: **At least 5 working days** (except in emergencies).
+
+- **Public Holidays**  
+  - If a leave day coincides with a declared public holiday, it **does not count against** the employee’s annual leave balance.  
+
+All leave requests must be made via the HR portal following the notice requirements above.
+2026-12-04 15:16:39,665 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-04 15:16:39,666 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-04 15:17:00,509 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:17:26,429 | INFO | hr_assistant.pipeline | User question: please provide me exact days of working per year
+2026-12-04 15:17:26,782 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:17:27,482 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:17:28,623 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-04 15:17:29,773 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:17:29,778 | INFO | hr_assistant.pipeline | Final answer: Based on the HR policy:
+
+- **Paid annual leave:** 20 days per calendar year  
+- **Paid sick leave:** 10 days per calendar year  
+- **Public holidays:** 12 days per calendar year  
+
+Total non‑working days covered by the policy = 20 + 10 + 12 = **42 days**.
+
+Therefore, the exact number of days an employee is expected to work in a typical year is:
+
+**365 days – 42 days = 323 working days per year**.
+2026-12-04 15:17:29,830 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-12-04 15:17:29,832 | INFO | groq._base_client | Retrying request to /openai/v1/chat/completions in 20.000000 seconds
+2026-12-04 15:17:50,446 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:30:25,348 | INFO | hr_assistant.pipeline | User question: please clear the screen
+2026-12-04 15:30:25,831 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:30:26,598 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:30:26,608 | INFO | hr_assistant.pipeline | Final answer: I’m sorry, but I can only provide information related to the HR policies. If you have any questions about leave, work‑from‑home, probation, notice periods, reimbursements, the code of conduct, holidays, or the exit process, I’d be happy to help.
+2026-12-04 15:30:26,887 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:31:14,743 | INFO | hr_assistant.pipeline | User question: hello
+2026-12-04 15:31:15,097 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:31:15,447 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:31:15,455 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR-related information today?
+2026-12-04 15:31:15,669 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:39:33,485 | INFO | hr_assistant.pipeline | User question: explain me criteria for sick leave and causual leave
+2026-12-04 15:39:34,047 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-04 15:39:34,669 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

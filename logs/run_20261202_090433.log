@@ -1,0 +1,18 @@
+2026-12-02 09:04:36,981 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-02 09:04:37,508 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 09:04:37,511 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-02 09:04:37,514 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-02 09:04:37,514 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-02 09:04:37,515 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-02 09:04:37,989 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-02 09:04:38,035 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-02 09:04:38,587 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-02 09:04:38,601 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-02 09:04:38,636 | INFO | hr_assistant.agent | Creating HR agent with 1 tools
+2026-12-02 09:04:38,667 | INFO | hr_assistant.agent | HR agent is ready
+2026-12-02 09:04:38,673 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-02 09:05:37,805 | INFO | hr_assistant.pipeline | User question: hey
+2026-12-02 09:05:38,343 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 09:05:39,042 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-02 09:05:39,046 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR-related information today?
+2026-12-02 09:05:39,121 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
