@@ -11,13 +11,6 @@ qdrant-client
 
 # llm provider
 langchain-groq
-langchain_jina
 
 # UI
 streamlit
-
-# evaluations
-openevals
-
-# tests (CI smoke test before evaluation/build/deploy)
-pytest

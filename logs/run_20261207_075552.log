@@ -1,0 +1,23 @@
+2026-12-07 07:56:27,020 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-07 07:56:28,016 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-07 07:56:28,187 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-07 07:56:28,210 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-07 07:56:28,213 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-07 07:56:28,218 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-07 07:56:28,740 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-07 07:56:28,852 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-07 07:56:29,560 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-07 07:56:31,414 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-07 07:56:31,539 | INFO | hr_assistant.agent | Creating HR agent with 1 tools
+2026-12-07 07:56:31,565 | INFO | hr_assistant.agent | HR agent is ready
+2026-12-07 07:56:31,578 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-07 07:56:55,586 | INFO | hr_assistant.pipeline | User question: Hello 
+2026-12-07 07:56:59,320 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 413 Payload Too Large"
+2026-12-07 07:57:25,065 | ERROR | asyncio | Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python310\lib\asyncio\events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\Admin\AppData\Local\Programs\Python\Python310\lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] An existing connection was forcibly closed by the remote host

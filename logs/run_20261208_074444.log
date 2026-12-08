@@ -1,0 +1,39 @@
+2026-12-08 07:44:50,882 | INFO | hr_assistant.pipeline | Building HR assistant...
+2026-12-08 07:44:51,611 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-08 07:44:51,611 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/exists "HTTP/1.1 200 OK"
+2026-12-08 07:44:51,616 | INFO | hr_assistant.pipeline | Existing Qdrant collection found. Reusing it.
+2026-12-08 07:44:51,616 | INFO | hr_assistant.vector_store | Connecting to Qdrant collection 'hrrag'
+2026-12-08 07:44:51,617 | INFO | hr_assistant.embeddings | Initializing embeddings model 'jina-embeddings-v3'
+2026-12-08 07:44:52,126 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag "HTTP/1.1 200 OK"
+2026-12-08 07:44:52,145 | INFO | httpx | HTTP Request: GET https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333 "HTTP/1.1 200 OK"
+2026-12-08 07:44:53,043 | INFO | hr_assistant.vector_store | Creating retriever with top_k=3
+2026-12-08 07:44:53,054 | INFO | hr_assistant.llm | Intialized llm 'openai/gpt-oss-120b'
+2026-12-08 07:44:53,102 | INFO | hr_assistant.agent | Creating HR agent with 1 tools
+2026-12-08 07:44:53,110 | INFO | hr_assistant.agent | HR agent is ready
+2026-12-08 07:44:53,110 | INFO | hr_assistant.pipeline | HR assistant is ready.
+2026-12-08 07:45:11,264 | INFO | hr_assistant.pipeline | User question: Hey tell me about leave policies
+2026-12-08 07:45:12,808 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:45:13,310 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:45:14,428 | INFO | httpx | HTTP Request: POST https://c7fc770b-31ee-4483-a77d-590099083f2b.ap-northeast-2-0.aws.cloud.qdrant.io:6333/collections/hrrag/points/query "HTTP/1.1 200 OK"
+2026-12-08 07:45:15,378 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:45:15,385 | INFO | hr_assistant.pipeline | Final answer: **Leave Policy Summary**
+
+- **Annual Paid Leave**: 20 days per calendar year for full‑time employees.  
+- **Request Process**: Submit requests via the HR portal at least **5 working days** before the intended start date.  
+- **Carry‑Forward**: Up to **5 unused days** may be carried over to the next year.  
+- **Sick Leave**: 10 paid sick days per year, separate from annual leave. A medical certificate is required for sick leave longer than **2 consecutive days**.  
+- **Unpaid Leave**: Available when paid leave is exhausted. Requires approval from both the direct manager and HR, with at least **5 working days’ notice** (except emergencies).  
+- **Public Holidays**: If a leave day coincides with a declared public holiday, it is **not deducted** from the employee’s annual leave balance.  
+
+All leave requests and approvals are managed through the HR portal.
+2026-12-08 07:45:16,018 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:57:59,925 | INFO | hr_assistant.pipeline | User question: Hey
+2026-12-08 07:58:00,468 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:58:01,136 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:58:01,142 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR-related information today?
+2026-12-08 07:58:01,381 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:59:12,892 | INFO | hr_assistant.pipeline | User question: Hey
+2026-12-08 07:59:13,397 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:59:14,063 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 07:59:14,068 | INFO | hr_assistant.pipeline | Final answer: Hello! How can I assist you with HR-related information today?
+2026-12-08 07:59:14,365 | INFO | httpx | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"

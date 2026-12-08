@@ -2,3 +2,7 @@
 hrragenv
 
 *.logs
+
+.env.docker
+.env
+.env.docker
