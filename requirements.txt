@@ -14,5 +14,5 @@ langchain-groq
 
 # UI
 streamlit
-
+openevals
 pytest
