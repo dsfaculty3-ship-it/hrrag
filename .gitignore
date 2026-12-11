@@ -6,3 +6,6 @@ hrragenv
 .env.docker
 .env
 .env.docker
+
+hrrag_accessKeys.csv
+hr-assistant.pem
