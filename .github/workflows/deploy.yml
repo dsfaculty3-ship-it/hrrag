@@ -46,7 +46,7 @@ jobs:
         uses: astral-sh/setup-uv@v7
 
       - name: Install dependencies
-        run: uv pip install --system -r requirements-dev.txt
+        run: uv pip install --system -r requirements.txt
 
       - name: Run smoke test (ask(agent, question))
         run: python -m pytest tests/ -v
